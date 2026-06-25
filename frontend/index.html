@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SureTrust Insurance | Compare, Secure & Renew Policies Online</title>
+  <meta name="description" content="Secure your family's future with SureTrust Insurance. Compare premium health, term life, motor, and travel plans. Instant AI quotes and expert assistance.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Glossy Navbar -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#" class="logo-area">
+        <span class="logo-icon"><i data-lucide="shield-check"></i></span>
+        <span class="logo-text">SureTrust</span>
+      </a>
+      
+      <nav class="nav-links">
+        <div class="nav-item dropdown">
+          <a href="#products" class="nav-link-btn">Insurance Plans <i data-lucide="chevron-down"></i></a>
+          <div class="dropdown-menu">
+            <a href="#products"><i data-lucide="heart-pulse"></i> Health Insurance</a>
+            <a href="#products"><i data-lucide="users"></i> Term Life Insurance</a>
+            <a href="#products"><i data-lucide="car"></i> Car Insurance</a>
+            <a href="#products"><i data-lucide="bike"></i> Bike Insurance</a>
+            <a href="#products"><i data-lucide="plane"></i> Travel Insurance</a>
+            <a href="#products"><i data-lucide="home"></i> Home Insurance</a>
+            <a href="#products"><i data-lucide="trending-up"></i> Investment Plans</a>
+          </div>
+        </div>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+      </nav>
+      
+      <div class="header-actions">
+        <button class="btn btn-primary-gradient" onclick="scrollToContact()">Get Expert Advice</button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#products" class="mobile-link" onclick="toggleMobileMenu()">Insurance Plans</a>
+      <a href="#about" class="mobile-link" onclick="toggleMobileMenu()">About Us</a>
+      <a href="#testimonials" class="mobile-link" onclick="toggleMobileMenu()">Reviews</a>
+      <a href="#gallery" class="mobile-link" onclick="toggleMobileMenu()">Gallery</a>
+      <a href="#contact" class="mobile-link" onclick="toggleMobileMenu()">Contact Us</a>
+      <div style="padding: 1.5rem;">
+        <button class="btn btn-primary-gradient w-100" onclick="scrollToContact(); toggleMobileMenu();">Get Expert Advice</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="hero-badge"><i data-lucide="sparkles"></i> Rated 4.9/5 by 12,000+ Happy Families</span>
+          <h1>Protect What Matters <br><span class="text-gradient">With Transparent Policies</span></h1>
+          <p>Save up to 25% on premium insurance plans. Compare term, health, motor, and investment policies from India's trusted agency. Simple, instant, and transparent support.</p>
+
+          <div class="hero-actions">
+            <button class="btn btn-outline" onclick="scrollToContact()">
+              <i data-lucide="phone-call"></i> Request Callback
+            </button>
+          </div>
+        </div>
+        
+        <!-- Glossy Visual Form -->
+        <div class="hero-visual">
+          <div class="glass-quote-card">
+            <div class="glass-quote-header">
+              <h3>Quick Free Quote</h3>
+              <p>Get pricing in less than 30 seconds</p>
+            </div>
+            <form id="hero-quick-quote-form" onsubmit="handleQuickQuote(event)">
+              <div class="form-group">
+                <label>Select Insurance Type</label>
+                <select id="quick-quote-type" required>
+                  <option value="health">Health Insurance</option>
+                  <option value="term">Term Life Insurance</option>
+                  <option value="car">Car Insurance</option>
+                  <option value="bike">Bike Insurance</option>
+                  <option value="travel">Travel Insurance</option>
+                  <option value="home">Home Insurance</option>
+                  <option value="investment">Investment Plan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="quick-quote-name" placeholder="Enter full name" required>
+              </div>
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="quick-quote-phone" placeholder="Enter 10-digit number" pattern="[0-9]{10}" required>
+              </div>
+              <button type="submit" class="btn btn-primary-gradient w-100 mt-1">Get Free Quote</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section id="products" class="home-products-section section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-title">Our Solutions</span>
+          <h2>Insurance Categories Tailored For You</h2>
+          <p class="section-desc">Choose from our wide range of products designed to provide total safety, tax benefits, and high returns.</p>
+        </div>
+        
+        <div class="products-grid">
+          <!-- Health -->
+          <div class="product-card" onclick="openProductModal('health')">
+            <div class="product-card-icon color-health"><i data-lucide="heart-pulse"></i></div>
+            <h3>Health Insurance</h3>
+            <p>Cashless treatment across 10,000+ network hospitals. Protects family savings.</p>
+            <span class="badge badge-popular">Tax Saver</span>
+            <!-- <button class="btn btn-sm btn-outline mt-1" onclick="event.stopPropagation(); scrollToContact()">Get Free Advice</button> -->
+            <!-- Remove this card or comment out this button -->
+          </div>
+          <!-- Term Life -->
+          <div class="product-card" onclick="openProductModal('term')">
+            <div class="product-card-icon color-life"><i data-lucide="users"></i></div>
+            <h3>Term Life Insurance</h3>
+            <p>High cover payouts at lowest premiums. Absolute security for dependants.</p>
+            <span class="badge badge-popular">Must Have</span>
+          
+          </div>
+          <!-- Life -->
+          <div class="product-card" onclick="openProductModal('life')">
+            <div class="product-card-icon color-life"><i data-lucide="shield"></i></div>
+            <h3>Life Insurance</h3>
+            <p>Wealth building combined with life cover security. Guaranteed maturity benefits.</p>
+       
+          </div>
+          <!-- Car -->
+          <div class="product-card" onclick="openProductModal('car')">
+            <div class="product-card-icon color-car"><i data-lucide="car"></i></div>
+            <h3>Car Insurance</h3>
+            <p>Zero-depreciation motor coverage. Fast claims settlement within 24 hours.</p>
+            <span class="badge badge-popular">Instant Policy</span>
+           
+          </div>
+          <!-- Bike -->
+          <div class="product-card" onclick="openProductModal('bike')">
+            <div class="product-card-icon color-car"><i data-lucide="bike"></i></div>
+            <h3>Bike Insurance</h3>
+            <p>Budget-friendly comprehensive coverage against damage & theft.</p>
+          
+          </div>
+          <!-- Travel -->
+          <div class="product-card" onclick="openProductModal('travel')">
+            <div class="product-card-icon color-travel"><i data-lucide="plane"></i></div>
+            <h3>Travel Insurance</h3>
+            <p>Worldwide medical cover, trip cancellations, and lost baggage claims.</p>
+       
+          </div>
+          <!-- Home -->
+          <div class="product-card" onclick="openProductModal('home')">
+            <div class="product-card-icon color-home"><i data-lucide="home"></i></div>
+            <h3>Home Insurance</h3>
+            <p>Protects structural damage, electrical items, and household goods.</p>
+          
+          </div>
+          <!-- Investment Plans -->
+          <div class="product-card" onclick="openProductModal('investment')">
+            <div class="product-card-icon color-investment"><i data-lucide="trending-up"></i></div>
+            <h3>Investment Plans</h3>
+            <p>Market-linked ULIPs or safe endowment guarantees. High growth potential.</p>
+            <span class="badge badge-popular">80C Tax Saved</span>
+           
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Features & Statistics -->
+    <section class="trust-statistics section-padding bg-light">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3 class="stat-number">99.8%</h3>
+            <p class="stat-label">Claims Settlement Ratio</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number">15+ Lakhs</h3>
+            <p class="stat-label">Active Policies Issued</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number">10,000+</h3>
+            <p class="stat-label">Cashless Hospital Partnerships</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number">24/7</h3>
+            <p class="stat-label">Expert Claim Assistance</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-title">About Us</span>
+          <h2>Why Choose SureTrust Insurance?</h2>
+          <p class="section-desc">We are India's trusted insurance agency committed to transparency, speed, and customer satisfaction.</p>
+        </div>
+        
+        <div class="about-content">
+          <div class="about-layout">
+            <div class="about-text">
+              <p>SureTrust Insurance has been serving families across India for over a decade. Our mission is to make insurance simple, accessible, and affordable for everyone. We work with India's leading insurance providers to bring you the best policies at competitive rates.</p>
+              <p>Our team of certified advisors is available 24/7 to help you choose the right coverage, file claims, and renew policies. With a 99.8% claims settlement ratio, we ensure your family's future is always protected.</p>
+            </div>
+            <div class="about-image">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="SureTrust Office Team" class="rounded-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-title">Testimonials</span>
+          <h2>What Our Happy Clients Say</h2>
+          <p class="section-desc">Real stories from people who protected their families with our assistance.</p>
+        </div>
+        
+        <div class="testimonials-container">
+          <p class="scroll-hint">Scroll to see reviews <i data-lucide="arrow-right"></i></p>
+          <div class="testimonials-scroll">
+            <!-- Review Card 1 -->
+            <div class="testimonial-card">
+              <div class="stars"><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i></div>
+              <p class="review-text">"SureTrust guided me perfectly through buying term insurance. Their consultants are highly polite, explaining tax benefits without rushing me. Highly recommend!"</p>
+              <div class="reviewer-info">
+                <h4>Sandeep Sharma</h4>
+                <span>New Delhi, India</span>
+              </div>
+            </div>
+            <!-- Review Card 2 -->
+            <div class="testimonial-card">
+              <div class="stars"><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i></div>
+              <p class="review-text">"My health insurance claim was processed within 4 hours at the hospital thanks to SureTrust's dedicated claims team. They are the best in the market!"</p>
+              <div class="reviewer-info">
+                <h4>Ananya Goel</h4>
+                <span>Mumbai, India</span>
+              </div>
+            </div>
+            <!-- Review Card 3 -->
+            <div class="testimonial-card">
+              <div class="stars"><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i></div>
+              <p class="review-text">"I renewed my car policy in less than 2 minutes. The online engine automatically fetched details and estimated the zero-depreciation addon premium perfectly."</p>
+              <div class="reviewer-info">
+                <h4>Rahul Verma</h4>
+                <span>Bangalore, India</span>
+              </div>
+            </div>
+            <!-- Review Card 4 -->
+            <div class="testimonial-card">
+              <div class="stars"><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i></div>
+              <p class="review-text">"Excellent service and quick response. The team helped me choose the right health plan for my family. Very professional!"</p>
+              <div class="reviewer-info">
+                <h4>Priya Patel</h4>
+                <span>Ahmedabad, India</span>
+              </div>
+            </div>
+            <!-- Review Card 5 -->
+            <div class="testimonial-card">
+              <div class="stars"><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i><i data-lucide="star" class="star-fill"></i></div>
+              <p class="review-text">"Best insurance agency I've ever dealt with. Transparent pricing, no hidden charges, and great customer support."</p>
+              <div class="reviewer-info">
+                <h4>Amit Kumar</h4>
+                <span>Chennai, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="photo-gallery section-padding bg-light">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-title">Inside Our Agency</span>
+          <h2>Activities, Events & Achievements</h2>
+          <p class="section-desc">Building relationships built on real faces, office transparency, and national achievements.</p>
+        </div>
+        
+        <div class="gallery-tabs">
+          <button class="gallery-tab active" onclick="filterGallery('all', this)">All Photos</button>
+          <button class="gallery-tab" onclick="filterGallery('team', this)">Our Team</button>
+          <button class="gallery-tab" onclick="filterGallery('office', this)">Office & Infrastructure</button>
+          <button class="gallery-tab" onclick="filterGallery('events', this)">Events & Celebrations</button>
+          <button class="gallery-tab" onclick="filterGallery('awards', this)">Awards & Recognition</button>
+        </div>
+        
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="gallery-item" data-category="team">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80" alt="Team meeting">
+            <div class="gallery-overlay">
+              <h4>Consultation Team</h4>
+              <p>Weekly client review session</p>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="office">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" alt="Corporate office lobby">
+            <div class="gallery-overlay">
+              <h4>SureTrust Headquarters</h4>
+              <p>New Delhi corporate branch office</p>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="events">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=400&q=80" alt="Annual Gala">
+            <div class="gallery-overlay">
+              <h4>Annual Meet 2025</h4>
+              <p>Celebrating milestones with agents</p>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="awards">
+            <img src="https://images.unsplash.com/photo-1531844251246-9a1bfaae0d76?auto=format&fit=crop&w=400&q=80" alt="Award Ceremony">
+            <div class="gallery-overlay">
+              <h4>Agency of the Year Award</h4>
+              <p>Winner of India Insurance Excellence</p>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="team">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Senior advisor briefing">
+            <div class="gallery-overlay">
+              <h4>Advisors Onboarding</h4>
+              <p>Empowering 200+ agents nationwide</p>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="office">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=400&q=80" alt="Agent workstations">
+            <div class="gallery-overlay">
+              <h4>Claims Processing Hub</h4>
+              <p>Where quick claims are managed 24/7</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Callback Form -->
+    <section id="contact" class="contact-section section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-title">Get In Touch</span>
+          <h2>Request Expert Callback</h2>
+          <p class="section-desc">Fill out the form below and our insurance experts will call you back within 30 minutes.</p>
+        </div>
+        
+        <div class="contact-layout">
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="contact-item">
+              <i data-lucide="phone"></i>
+              <div>
+                <h4>Phone</h4>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="mail"></i>
+              <div>
+                <h4>Email</h4>
+                <p>support@suretrust.in</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="map-pin"></i>
+              <div>
+                <h4>Address</h4>
+                <p>123, Connaught Place, New Delhi - 110001</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="clock"></i>
+              <div>
+                <h4>Working Hours</h4>
+                <p>Mon - Sat: 9:00 AM - 7:00 PM</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="callback-form-card">
+            <h3>Callback Request Form</h3>
+            <form id="callback-form" onsubmit="handleCallbackSubmit(event)">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="callback-name" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="callback-phone" placeholder="Enter 10-digit number" pattern="[0-9]{10}" required>
+              </div>
+              <div class="form-group">
+                <label>Insurance Type</label>
+                <select id="callback-type" required>
+                  <option value="">Select insurance type</option>
+                  <option value="health">Health Insurance</option>
+                  <option value="term">Term Life Insurance</option>
+                  <option value="car">Car Insurance</option>
+                  <option value="bike">Bike Insurance</option>
+                  <option value="travel">Travel Insurance</option>
+                  <option value="home">Home Insurance</option>
+                  <option value="investment">Investment Plans</option>
+                  <option value="other">Other / General Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Preferred Time for Callback</label>
+                <select id="callback-time" required>
+                  <option value="immediate">Immediate (Within 30 mins)</option>
+                  <option value="9am-12pm">9:00 AM - 12:00 PM</option>
+                  <option value="12pm-3pm">12:00 PM - 3:00 PM</option>
+                  <option value="3pm-6pm">3:00 PM - 6:00 PM</option>
+                  <option value="6pm-8pm">6:00 PM - 8:00 PM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Message (Optional)</label>
+                <textarea id="callback-message" rows="3" placeholder="Any specific requirements or questions..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary-gradient w-100">Submit Callback Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Action Buttons -->
+  <div class="floating-buttons">
+    <a href="tel:+919876543210" class="floating-btn call-btn" title="Call Us">
+      <i data-lucide="phone"></i>
+    </a>
+    <a href="https://wa.me/919876543210" target="_blank" class="floating-btn whatsapp-btn" title="WhatsApp">
+      <i data-lucide="message-circle"></i>
+    </a>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProductModal()"><i data-lucide="x"></i></button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-icon"><i data-lucide="shield-check"></i></span>
+            <span class="logo-text">SureTrust<span>Insurance</span></span>
+          </div>
+          <p>India's trusted insurance agency providing transparent, affordable, and comprehensive insurance solutions.</p>
+          <div class="footer-social">
+            <a href="#"><i data-lucide="facebook"></i></a>
+            <a href="#"><i data-lucide="twitter"></i></a>
+            <a href="#"><i data-lucide="instagram"></i></a>
+            <a href="#"><i data-lucide="linkedin"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#products">Insurance Plans</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Insurance Products</h4>
+          <ul>
+            <li><a href="#products">Health Insurance</a></li>
+            <li><a href="#products">Term Life Insurance</a></li>
+            <li><a href="#products">Car Insurance</a></li>
+            <li><a href="#products">Travel Insurance</a></li>
+            <li><a href="#products">Investment Plans</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <div class="contact-info-item">
+            <i data-lucide="phone"></i>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="contact-info-item">
+            <i data-lucide="mail"></i>
+            <span>support@suretrust.in</span>
+          </div>
+          <div class="contact-info-item">
+            <i data-lucide="map-pin"></i>
+            <span>123, Connaught Place, New Delhi - 110001</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SureTrust Insurance. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
