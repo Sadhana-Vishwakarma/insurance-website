@@ -9,8 +9,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+require("dotenv").config();
+
 // MongoDB Connection
-mongoose.connect("mongodb://127.0.0.1:27017/insuranceDB")
+
+mongoose.connect(process.env.MONGO_URI)
+// mongoose.connect("mongodb://127.0.0.1:27017/insuranceDB")
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log(err));
 

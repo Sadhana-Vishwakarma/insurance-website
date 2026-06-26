@@ -214,6 +214,13 @@ function handleQuickQuote(event) {
 /* ==========================================================================
    CALLBACK FORM HANDLER
    ========================================================================== */
+const API_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:5000"
+    : "https://insurance-website-4z4d.onrender.com";
+
+
 async function handleCallbackSubmit(event) {
   event.preventDefault();
 
@@ -224,7 +231,7 @@ async function handleCallbackSubmit(event) {
   const message = document.getElementById("callback-message").value;
 
   try {
-    const response = await fetch("http://localhost:5000/api/enquiry", {
+    const response = await fetch(`${API_URL}/api/enquiry`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
